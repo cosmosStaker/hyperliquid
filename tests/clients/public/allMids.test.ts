@@ -19,7 +19,10 @@ Deno.test("allMids", async () => {
 
     // —————————— Test ——————————
 
-    const data = await client.allMids();
+    const data = await Promise.all([
+        client.allMids(),
+        client.allMids({ dex: "test" }),
+    ]);
 
-    schemaCoverage(MethodReturnType, [data]);
+    schemaCoverage(MethodReturnType, data);
 });
